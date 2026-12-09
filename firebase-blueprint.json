@@ -1,0 +1,550 @@
+{
+  "entities": {
+    "Post": {
+      "title": "Shayari & Poetry Post",
+      "description": "A published, pending, flagged, or rejected Shayari, poetry, or emotional quote entry.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "SEO-friendly URL slug."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "content": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 5000
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 320
+        },
+        "categorySlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "categoryName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "contentType": {
+          "type": "string",
+          "enum": ["shayari", "poetry", "quotes", "wishes"]
+        },
+        "language": {
+          "type": "string",
+          "enum": ["Assamese", "Hindi", "English"]
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "featuredImage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "pending", "rejected", "flagged"]
+        },
+        "moderationNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "moderatedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "isDailyFeeling": {
+          "type": "boolean"
+        },
+        "likesCount": {
+          "type": "integer"
+        },
+        "viewsCount": {
+          "type": "integer"
+        },
+        "metaTitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "metaDescription": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 220
+        },
+        "publishedDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "content",
+        "excerpt",
+        "categorySlug",
+        "categoryName",
+        "contentType",
+        "language",
+        "authorName",
+        "authorId",
+        "authorUid",
+        "featuredImage",
+        "status",
+        "moderationNote",
+        "moderatedBy",
+        "isFeatured",
+        "isDailyFeeling",
+        "likesCount",
+        "viewsCount",
+        "metaTitle",
+        "metaDescription",
+        "publishedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Literary category for Shayari, Poetry, Quotes, and Wishes.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "assameseName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 320
+        },
+        "featuredImage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "assameseName",
+        "description",
+        "featuredImage",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Author": {
+      "title": "Author",
+      "description": "Public poet or Shayari writer profile without PII.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "penName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "languageSpecialty": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "penName",
+        "bio",
+        "languageSpecialty",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ModerationReport": {
+      "title": "Moderation Report",
+      "description": "Reader-submitted flag or moderation review ticket for a Shayari post.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "reporterUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["spam", "copyright", "offensive", "misplaced_category", "other"]
+        },
+        "details": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved", "dismissed"]
+        },
+        "resolutionNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "postId",
+        "postTitle",
+        "reporterUid",
+        "reason",
+        "details",
+        "status",
+        "resolutionNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subscriber": {
+      "title": "Newsletter Subscriber",
+      "description": "Email subscriber record (PII protected to admin read only).",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "source": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "unsubscribed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "name", "source", "status", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "Visitor inquiry submitted via the Contact Us page (PII protected).",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unread", "read", "replied"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "Site Settings & SEO Metadata",
+      "description": "Global SEO metadata, social profile links, analytics, and ad configuration.",
+      "type": "object",
+      "properties": {
+        "siteTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "metaDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 220
+        },
+        "ogImageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "googleAnalyticsId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "googleSearchConsoleToken": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "adsenseClientId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "adsenseEnabled": {
+          "type": "boolean"
+        },
+        "whatsappUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "facebookUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "instagramUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "telegramUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "xUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "siteTitle",
+        "metaDescription",
+        "ogImageUrl",
+        "googleAnalyticsId",
+        "googleSearchConsoleToken",
+        "adsenseClientId",
+        "adsenseEnabled",
+        "whatsappUrl",
+        "facebookUrl",
+        "instagramUrl",
+        "telegramUrl",
+        "youtubeUrl",
+        "xUrl",
+        "updatedAt"
+      ]
+    },
+    "UserBookmark": {
+      "title": "User Bookmark",
+      "description": "User's saved/bookmarked Shayari reference.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["postId", "userId", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "Admin User",
+      "description": "Granted admin access record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "moderator"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Shayari, poetry, emotional quotes, and moderation workflow states."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Literary categories for browsing Shayari and poetry."
+    },
+    "/authors/{authorId}": {
+      "schema": { "$ref": "#/entities/Author" },
+      "description": "Public author biographies and specialties."
+    },
+    "/moderationReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Content moderation flags and user reports on posts."
+    },
+    "/subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/Subscriber" },
+      "description": "Newsletter subscriber emails (restricted to admin read/list)."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Visitor contact form inquiries (restricted to admin read/list)."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public site SEO metadata, social URLs, and integration IDs."
+    },
+    "/users/{userId}/bookmarks/{postId}": {
+      "schema": { "$ref": "#/entities/UserBookmark" },
+      "description": "Private user bookmarks synced across devices."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin and moderator role assignments."
+    }
+  }
+}
